@@ -12,19 +12,22 @@ def main() -> None:
     clock = pygame.time.Clock()
 
     running = True
+    dt = 0
 
     while running:
-        log_state()
-
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
-    screen.fill("purple")
+        dt_ms = clock.tick(60)
+        dt = dt_ms / 1000
 
-    pygame.display.flip()
+        log_state()
 
-    clock.tick(60)
+        screen.fill("purple")
+        pygame.display.flip()
+
+    pygame.quit()
 
 
 if __name__ == "__main__":
